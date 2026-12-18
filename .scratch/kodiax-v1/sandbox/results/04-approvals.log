@@ -1,0 +1,23 @@
+rule {"required_approving_review_count":1,"dismiss_stale_reviews_on_push":true,"required_reviewers":[],"require_code_owner_review":false,"require_last_push_approval":false,"required_review_thread_resolution":false,"require_extra_approval_for_unattributed_changes":true,"allowed_merge_methods":["merge","squash","rebase"]}
+
+== approved, stale
+#30 OPEN base=sandbox/trunk BEHIND/MERGEABLE canUpdate=true review=APPROVED reviews=APPROVED ci=SUCCESS commits=b3f11397(appr-r2 part 1;sig=VALID)
+#35 OPEN base=sandbox/appr-r2/1 BEHIND/MERGEABLE canUpdate=false review=APPROVED reviews=APPROVED ci=SUCCESS commits=c91426c7(appr-r2 part 2;sig=VALID)
+#39 OPEN base=sandbox/appr-r2/2 BEHIND/MERGEABLE canUpdate=false review=APPROVED reviews=APPROVED ci=SUCCESS commits=551a5b7c(appr-r2 part 3;sig=VALID)
+
+== rebased: are approvals still there?
+#30 OPEN base=sandbox/trunk CLEAN/MERGEABLE canUpdate=false review=APPROVED reviews=APPROVED ci=SUCCESS commits=3a911b64(appr-r2 part 1;sig=UNKNOWN_KEY)
+#35 OPEN base=sandbox/appr-r2/1 CLEAN/MERGEABLE canUpdate=false review=APPROVED reviews=APPROVED ci=SUCCESS commits=6871587c(appr-r2 part 2;sig=UNKNOWN_KEY)
+#39 OPEN base=sandbox/appr-r2/2 CLEAN/MERGEABLE canUpdate=false review=APPROVED reviews=APPROVED ci=SUCCESS commits=384b2fb3(appr-r2 part 3;sig=UNKNOWN_KEY)
+30 [["APPROVED","3a911b64"]]
+35 [["APPROVED","6871587c"]]
+39 [["APPROVED","384b2fb3"]]
+merge-async #39 {"merge_method":"squash"} 202 {"status":"pending","details":{"message":"Merge request enqueued.","uuid":"4a738c6d-62a7-45e7-afcd-21df134d238e","merge_method":"squash","merge_action":"default","expected_head_sha":"384b2fb3c2e66eebd19730c530abc759a19033cf56cee4605dd8a000560eded2","bypass_rules":false}}
+  -> after 6 polls, 13694ms: 200 {"status":"merged","details":{"message":"Pull request was merged.","sha":"c83280511003d9ae6976e4d2a55f7711f9cdf0f2a763d1fb1e4b4c05283115f7"}}
+
+== after whole-Stack merge
+#30 MERGED base=sandbox/trunk UNKNOWN/UNKNOWN canUpdate=true review=APPROVED reviews=APPROVED ci=SUCCESS commits=3a911b64(appr-r2 part 1;sig=UNKNOWN_KEY)
+#35 MERGED base=sandbox/appr-r2/1 UNKNOWN/UNKNOWN canUpdate=false review=REVIEW_REQUIRED reviews=APPROVED ci=SUCCESS commits=6871587c(appr-r2 part 2;sig=UNKNOWN_KEY)
+#39 MERGED base=sandbox/appr-r2/2 UNKNOWN/UNKNOWN canUpdate=false review=REVIEW_REQUIRED reviews=APPROVED ci=SUCCESS commits=384b2fb3(appr-r2 part 3;sig=UNKNOWN_KEY)
+
+[exited with code 0]

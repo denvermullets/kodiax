@@ -1,0 +1,183 @@
+{
+  m: { stack: 24, prs: [ 10, 15, 20 ] },
+  s: { stack: 28, prs: [ 13, 18, 25 ] },
+  r: { stack: 22, prs: [ 9, 14, 19 ] },
+  f: { stack: 27, prs: [ 12, 17, 23 ] },
+  g: { stack: 26, prs: [ 11, 16, 21 ] }
+}
+
+#### A. up-to-date Stack: bottom PR only, method merge
+
+== before
+#10 OPEN base=sandbox/trunk CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=0d98e897(merge-r1 part 1;sig=VALID)
+#15 OPEN base=sandbox/merge-r1/1 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=bfa79391(merge-r1 part 2;sig=VALID)
+#20 OPEN base=sandbox/merge-r1/2 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=ea179956(merge-r1 part 3;sig=VALID)
+merge-async #10 {"merge_method":"merge"} 202 {"status":"pending","details":{"message":"Merge request enqueued.","uuid":"17d5cdff-0828-4293-9125-45ef20b34e59","merge_method":"merge","merge_action":"default","expected_head_sha":"0d98e8975df263fabe4ed6acffde67e69f50095e24047a7621df6ce1f580b45f","bypass_rules":false}}
+  -> after 3 polls, 6915ms: 200 {"status":"merged","details":{"message":"Pull request was merged.","sha":"ced9de17d053784a8478dbf50550521a0a295c7e389b03514a6b8522a8753d41"}}
+[merge bottom] 6915ms, rest +4, gql +0
+
+== after bottom merged
+#10 MERGED base=sandbox/trunk UNKNOWN/UNKNOWN canUpdate=true review=null reviews= ci=SUCCESS commits=0d98e897(merge-r1 part 1;sig=VALID)
+#15 OPEN base=sandbox/trunk CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=3f083a4f(merge-r1 part 2;sig=VALID)
+#20 OPEN base=sandbox/merge-r1/2 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=a40f1cb9(merge-r1 part 3;sig=VALID)
+-- trunk after A
+   ced9de17 parents=2 valid Merge pull request #10 from denvermullets/sandbox/merge-r1/1
+   0d98e897 parents=1 valid merge-r1 part 1
+   a89b0730 parents=1 valid move trunk for rebase-a
+   4dacccbf parents=1 unsigned chore: add cicd
+   e17f04b0 parents=1 unsigned chore: add setup doc
+   5fd59019 parents=0 unsigned chore: first setup
+
+#### A2. the rest from the top, no rebase by us
+merge-async #20 {"merge_method":"merge"} 202 {"status":"pending","details":{"message":"Merge request enqueued.","uuid":"d3a71568-cfdc-4af6-a385-97edde49f678","merge_method":"merge","merge_action":"default","expected_head_sha":"a40f1cb95d4da708e0018a4f9fb2195c4afe3eecb15451b1169ec53a06e7c70d","bypass_rules":false}}
+  -> after 4 polls, 9238ms: 200 {"status":"merged","details":{"message":"Pull request was merged.","sha":"355e20b158ddc1687ea9d49ec98eb6dfa0dbe0aa0fc79e440c10e27fa599a163"}}
+[merge rest] 9238ms, rest +5, gql +0
+
+== after rest
+#10 MERGED base=sandbox/trunk UNKNOWN/UNKNOWN canUpdate=true review=null reviews= ci=SUCCESS commits=0d98e897(merge-r1 part 1;sig=VALID)
+#15 MERGED base=sandbox/trunk UNKNOWN/UNKNOWN canUpdate=true review=null reviews= ci=SUCCESS commits=3f083a4f(merge-r1 part 2;sig=VALID)
+#20 MERGED base=sandbox/merge-r1/2 UNKNOWN/UNKNOWN canUpdate=false review=null reviews= ci=SUCCESS commits=a40f1cb9(merge-r1 part 3;sig=VALID)
+-- trunk after A2
+   355e20b1 parents=2 valid Merge pull request #20 from denvermullets/sandbox/merge-r1/3
+   a3603965 parents=2 valid Merge pull request #15 from denvermullets/sandbox/merge-r1/2
+   a40f1cb9 parents=1 valid merge-r1 part 3
+   3f083a4f parents=1 valid merge-r1 part 2
+   ced9de17 parents=2 valid Merge pull request #10 from denvermullets/sandbox/merge-r1/1
+   0d98e897 parents=1 valid merge-r1 part 1
+   a89b0730 parents=1 valid move trunk for rebase-a
+   4dacccbf parents=1 unsigned chore: add cicd
+
+#### B. stale Stack: merge middle without rebasing
+
+== stale
+#13 OPEN base=sandbox/trunk UNKNOWN/UNKNOWN canUpdate=true review=null reviews= ci=SUCCESS commits=73f07dec(squash-r1 part 1;sig=VALID)
+#18 OPEN base=sandbox/squash-r1/1 BEHIND/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=19ec6db3(squash-r1 part 2;sig=VALID)
+#25 OPEN base=sandbox/squash-r1/2 BEHIND/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=1c7f8848(squash-r1 part 3;sig=VALID)
+merge-async #18 {"merge_method":"squash"} 202 {"status":"pending","details":{"message":"Merge request enqueued.","uuid":"ee0ba303-0a63-4f74-a5fd-190b962a35ee","merge_method":"squash","merge_action":"default","expected_head_sha":"19ec6db35e356d0fb45d354931ddd78e440396cb8997224322fbd0899d7fb207","bypass_rules":false}}
+  -> after 1 polls, 2565ms: 200 {"status":"failed","details":{"message":"Required status check \"test\" is expected."}}
+
+== after stale attempt
+#13 OPEN base=sandbox/trunk BEHIND/MERGEABLE canUpdate=true review=null reviews= ci=SUCCESS commits=73f07dec(squash-r1 part 1;sig=VALID)
+#18 OPEN base=sandbox/squash-r1/1 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=19ec6db3(squash-r1 part 2;sig=VALID)
+#25 OPEN base=sandbox/squash-r1/2 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=1c7f8848(squash-r1 part 3;sig=VALID)
+
+#### B2. rebase bottom-up, then merge middle, method squash
+rebase #13: new head after 1980ms
+rebase #18: new head after 2259ms
+rebase #25: new head after 2047ms
+[rebase stack] 14107ms, rest +0, gql +12
+
+== rebased
+#13 OPEN base=sandbox/trunk CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=8295db41(squash-r1 part 1;sig=UNKNOWN_KEY)
+#18 OPEN base=sandbox/squash-r1/1 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=f6aba8bd(squash-r1 part 2;sig=UNKNOWN_KEY)
+#25 OPEN base=sandbox/squash-r1/2 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=7ab0fdc1(squash-r1 part 3;sig=UNKNOWN_KEY)
+merge-async #18 {"merge_method":"squash"} 202 {"status":"pending","details":{"message":"Merge request enqueued.","uuid":"105b2295-5220-464a-9ac1-200bd676a0c0","merge_method":"squash","merge_action":"default","expected_head_sha":"f6aba8bd5659358c7687f9ac35c31b31ca5abd99c5d71444eaecf03d6eed3905","bypass_rules":false}}
+  -> after 4 polls, 9189ms: 200 {"status":"merged","details":{"message":"Pull request was merged.","sha":"7755b25f4ac3fa807fc31329f15ac7cb9112a96840a341d18c7ba380d63bd512"}}
+[merge middle] 9189ms, rest +5, gql +0
+
+== after middle merged
+#13 MERGED base=sandbox/trunk UNKNOWN/UNKNOWN canUpdate=true review=null reviews= ci=SUCCESS commits=8295db41(squash-r1 part 1;sig=UNKNOWN_KEY)
+#18 MERGED base=sandbox/squash-r1/1 UNKNOWN/UNKNOWN canUpdate=false review=null reviews= ci=SUCCESS commits=f6aba8bd(squash-r1 part 2;sig=UNKNOWN_KEY)
+#25 OPEN base=sandbox/trunk CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=be09c9f9(squash-r1 part 3;sig=UNKNOWN_KEY)
+-- trunk after B2
+   7755b25f parents=1 valid squash-r1 part 2 (#18)
+   8e3a141a parents=1 valid squash-r1 part 1 (#13)
+   355e20b1 parents=2 valid Merge pull request #20 from denvermullets/sandbox/merge-r1/3
+   a3603965 parents=2 valid Merge pull request #15 from denvermullets/sandbox/merge-r1/2
+   a40f1cb9 parents=1 valid merge-r1 part 3
+   3f083a4f parents=1 valid merge-r1 part 2
+   ced9de17 parents=2 valid Merge pull request #10 from denvermullets/sandbox/merge-r1/1
+   0d98e897 parents=1 valid merge-r1 part 1
+
+#### C. stale Stack: rebase, then whole Stack, method rebase
+rebase #9: new head after 2048ms
+rebase #14: new head after 2148ms
+rebase #19: new head after 2203ms
+[rebase stack] 13667ms, rest +0, gql +12
+
+== rebased
+#9 OPEN base=sandbox/trunk CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=22ace494(rebase-r1 part 1;sig=UNKNOWN_KEY)
+#14 OPEN base=sandbox/rebase-r1/1 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=204bb2d3(rebase-r1 part 2;sig=UNKNOWN_KEY)
+#19 OPEN base=sandbox/rebase-r1/2 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=90521bee(rebase-r1 part 3;sig=UNKNOWN_KEY)
+merge-async #19 {"merge_method":"rebase"} 202 {"status":"pending","details":{"message":"Merge request enqueued.","uuid":"d1e1ca0b-f7a7-49cd-ac6f-2b24f5e89bb9","merge_method":"rebase","merge_action":"default","expected_head_sha":"90521beed11ccfc2a1bf9bf5a5e1fe6e7bed3e51bbbe67db5680e7a211bdb4fc","bypass_rules":false}}
+  -> after 4 polls, 9058ms: 200 {"status":"merged","details":{"message":"Pull request was merged.","sha":"4cea971df5b6c3db5598322ad74def3ee255a8c96352acec8ba050f3ec468f49"}}
+[merge whole] 9058ms, rest +5, gql +0
+
+== after whole merged
+#9 MERGED base=sandbox/trunk UNKNOWN/UNKNOWN canUpdate=true review=null reviews= ci=SUCCESS commits=22ace494(rebase-r1 part 1;sig=UNKNOWN_KEY)
+#14 MERGED base=sandbox/rebase-r1/1 UNKNOWN/UNKNOWN canUpdate=false review=null reviews= ci=SUCCESS commits=204bb2d3(rebase-r1 part 2;sig=UNKNOWN_KEY)
+#19 MERGED base=sandbox/rebase-r1/2 UNKNOWN/UNKNOWN canUpdate=false review=null reviews= ci=SUCCESS commits=90521bee(rebase-r1 part 3;sig=UNKNOWN_KEY)
+-- trunk after C
+   4cea971d parents=1 unknown_key rebase-r1 part 3
+   eea448b6 parents=1 unknown_key rebase-r1 part 2
+   f947ab0c parents=1 unknown_key rebase-r1 part 1
+   7755b25f parents=1 valid squash-r1 part 2 (#18)
+   8e3a141a parents=1 valid squash-r1 part 1 (#13)
+   355e20b1 parents=2 valid Merge pull request #20 from denvermullets/sandbox/merge-r1/3
+   a3603965 parents=2 valid Merge pull request #15 from denvermullets/sandbox/merge-r1/2
+   a40f1cb9 parents=1 valid merge-r1 part 3
+
+#### D. middle PR lacks its required check: does the bottom PR land?
+rebase #12: new head after 1960ms
+rebase #17: new head after 2157ms
+rebase #23: new head after 2467ms
+
+== middle has no check, top is behind it
+#12 OPEN base=sandbox/trunk CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=09b9dfe7(fail-r1 part 1;sig=UNKNOWN_KEY)
+#17 OPEN base=sandbox/fail-r1/1 BLOCKED/MERGEABLE canUpdate=false review=null reviews= ci=undefined commits=34f0321b(fail-r1 part 2;sig=UNKNOWN_KEY) 165bbaa7(no check on this commit [skip ci];sig=VALID)
+#23 OPEN base=sandbox/fail-r1/2 BLOCKED/MERGEABLE canUpdate=true review=null reviews= ci=SUCCESS commits=8a92d932(fail-r1 part 3;sig=UNKNOWN_KEY)
+merge-async #17 {"merge_method":"squash"} 202 {"status":"pending","details":{"message":"Merge request enqueued.","uuid":"a870d815-07c7-4913-af77-c2c665e83d13","merge_method":"squash","merge_action":"default","expected_head_sha":"165bbaa763c17b1fab9c5b17ee4dcd8ad52520f0c2eaad86e26b3574333e6ae3","bypass_rules":false}}
+  -> after 2 polls, 4808ms: 200 {"status":"failed","details":{"message":"Required status check \"test\" is expected."}}
+
+== after merging from middle
+#12 OPEN base=sandbox/trunk CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=09b9dfe7(fail-r1 part 1;sig=UNKNOWN_KEY)
+#17 OPEN base=sandbox/fail-r1/1 BLOCKED/MERGEABLE canUpdate=false review=null reviews= ci=undefined commits=34f0321b(fail-r1 part 2;sig=UNKNOWN_KEY) 165bbaa7(no check on this commit [skip ci];sig=VALID)
+#23 OPEN base=sandbox/fail-r1/2 BLOCKED/MERGEABLE canUpdate=true review=null reviews= ci=SUCCESS commits=8a92d932(fail-r1 part 3;sig=UNKNOWN_KEY)
+merge-async #23 {"merge_method":"squash"} 202 {"status":"pending","details":{"message":"Merge request enqueued.","uuid":"1d1c7f1b-8b40-4cf4-aefb-492bde488d91","merge_method":"squash","merge_action":"default","expected_head_sha":"8a92d9323c6ce4e674147bd209ee651a1dc4814a482b950636d378b3f5da9b7b","bypass_rules":false}}
+  -> after 2 polls, 4777ms: 200 {"status":"failed","details":{"message":"Required status check \"test\" is expected."}}
+
+== after merging from top
+#12 OPEN base=sandbox/trunk CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=09b9dfe7(fail-r1 part 1;sig=UNKNOWN_KEY)
+#17 OPEN base=sandbox/fail-r1/1 BLOCKED/MERGEABLE canUpdate=false review=null reviews= ci=undefined commits=34f0321b(fail-r1 part 2;sig=UNKNOWN_KEY) 165bbaa7(no check on this commit [skip ci];sig=VALID)
+#23 OPEN base=sandbox/fail-r1/2 BLOCKED/MERGEABLE canUpdate=true review=null reviews= ci=SUCCESS commits=8a92d932(fail-r1 part 3;sig=UNKNOWN_KEY)
+-- trunk after D
+   4cea971d parents=1 unknown_key rebase-r1 part 3
+   eea448b6 parents=1 unknown_key rebase-r1 part 2
+   f947ab0c parents=1 unknown_key rebase-r1 part 1
+   7755b25f parents=1 valid squash-r1 part 2 (#18)
+   8e3a141a parents=1 valid squash-r1 part 1 (#13)
+   355e20b1 parents=2 valid Merge pull request #20 from denvermullets/sandbox/merge-r1/3
+   a3603965 parents=2 valid Merge pull request #15 from denvermullets/sandbox/merge-r1/2
+   a40f1cb9 parents=1 valid merge-r1 part 3
+
+#### E. GitHub stack auto-merge on a stale Stack
+
+== stale
+#11 OPEN base=sandbox/trunk UNKNOWN/UNKNOWN canUpdate=true review=null reviews= ci=SUCCESS commits=09f5d588(auto-r1 part 1;sig=VALID)
+#16 OPEN base=sandbox/auto-r1/1 BEHIND/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=6085bf0c(auto-r1 part 2;sig=VALID)
+#21 OPEN base=sandbox/auto-r1/2 BEHIND/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=4e3390a4(auto-r1 part 3;sig=VALID)
+{"data":{"enablePullRequestAutoMerge":{"pullRequest":{"number":21,"autoMergeRequest":{"mergeMethod":"SQUASH","enabledBy":{"login":"kodiax-athon"}}}}}}
+
+== 60s after enabling: did GitHub update it?
+#11 OPEN base=sandbox/trunk BEHIND/MERGEABLE canUpdate=true review=null reviews= ci=SUCCESS commits=09f5d588(auto-r1 part 1;sig=VALID)
+#16 OPEN base=sandbox/auto-r1/1 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=6085bf0c(auto-r1 part 2;sig=VALID)
+#21 OPEN base=sandbox/auto-r1/2 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=4e3390a4(auto-r1 part 3;sig=VALID)
+rebase #11: new head after 2119ms
+rebase #16: new head after 2093ms
+rebase #21: new head after 2121ms
+
+== after we rebased it
+#11 MERGED base=sandbox/trunk UNKNOWN/UNKNOWN canUpdate=true review=null reviews= ci=SUCCESS commits=b41184b1(auto-r1 part 1;sig=UNKNOWN_KEY)
+#16 MERGED base=sandbox/auto-r1/1 UNKNOWN/UNKNOWN canUpdate=false review=null reviews= ci=SUCCESS commits=6d803ee0(auto-r1 part 2;sig=UNKNOWN_KEY)
+#21 MERGED base=sandbox/auto-r1/2 UNKNOWN/UNKNOWN canUpdate=false review=null reviews= ci=SUCCESS commits=5762f481(auto-r1 part 3;sig=UNKNOWN_KEY)
+-- trunk after E
+   a062ccf1 parents=1 valid auto-r1 part 3 (#21)
+   96bffaff parents=1 valid auto-r1 part 2 (#16)
+   aee4e077 parents=1 valid auto-r1 part 1 (#11)
+   4cea971d parents=1 unknown_key rebase-r1 part 3
+   eea448b6 parents=1 unknown_key rebase-r1 part 2
+   f947ab0c parents=1 unknown_key rebase-r1 part 1
+   7755b25f parents=1 valid squash-r1 part 2 (#18)
+   8e3a141a parents=1 valid squash-r1 part 1 (#13)
+
+total calls { rest: 116, gql: 96, gqlCost: 83 }

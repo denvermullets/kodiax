@@ -1,0 +1,57 @@
+{
+  conf: { stack: 45, prs: [ 33, 37, 42 ] },
+  closed: { stack: 41, prs: [ 29, 34, 38 ] },
+  draft: { stack: 44, prs: [ 32, 36, 40 ] },
+  appr: { stack: 43, prs: [ 30, 35, 39 ] },
+  one: 31
+}
+
+#### F. dissolve a Stack
+unstack 204 null
+
+#### G. draft middle PR, merge from top
+{"data":{"convertPullRequestToDraft":{"pullRequest":{"number":36,"isDraft":true}}}}
+merge-async #40 {"merge_method":"squash"} 202 {"status":"pending","details":{"message":"Merge request enqueued.","uuid":"58f4bb2f-d5d6-466d-816d-aa6c1c7066e8","merge_method":"squash","merge_action":"default","expected_head_sha":"148e0c85e3134e96c9c2b0b3ab1a3dde180ced594d1246faf59a3590c6d2b61e","bypass_rules":false}}
+  -> after 2 polls, 4710ms: 200 {"status":"failed","details":{"message":"Pull request must be open and not in draft mode in order to be merged."}}
+
+== draft middle
+#32 OPEN base=sandbox/trunk CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=99bc5232(draft-r2 part 1;sig=VALID)
+#36 OPEN base=sandbox/draft-r2/1 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=472bbc0c(draft-r2 part 2;sig=VALID)
+#40 OPEN base=sandbox/draft-r2/2 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=148e0c85(draft-r2 part 3;sig=VALID)
+stack [[44,true,[[32,"open",false],[36,"open",true],[40,"open",false]]]]
+
+#### H. closed middle PR, merge from top
+stack [[41,true,[[29,"open",false],[34,"closed",false],[38,"open",false]]]]
+merge-async #38 {"merge_method":"squash"} 202 {"status":"pending","details":{"message":"Merge request enqueued.","uuid":"6cef8920-2f59-4777-9631-cbf268183c2f","merge_method":"squash","merge_action":"default","expected_head_sha":"48ecde81680b30f89139a7ed6cd2d8e5d83ff3e7b4f713f0f9dcfa3a2e987b26","bypass_rules":false}}
+  -> after 2 polls, 4696ms: 200 {"status":"failed","details":{"message":"Pull request must be open and not in draft mode in order to be merged."}}
+
+== closed middle
+#29 OPEN base=sandbox/trunk CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=2479189c(closed-r2 part 1;sig=VALID)
+#34 CLOSED base=sandbox/closed-r2/1 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=4c047246(closed-r2 part 2;sig=VALID)
+#38 OPEN base=sandbox/closed-r2/2 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=48ecde81(closed-r2 part 3;sig=VALID)
+stack [[41,true,[[29,"open",false],[34,"closed",false],[38,"open",false]]]]
+
+#### I. ordinary PR lands a change that conflicts with the top of a Stack
+
+== ordinary PR
+#31 OPEN base=sandbox/trunk CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=eac558fb(conflicting change r2;sig=VALID)
+legacy merge of unstacked PR 200 {"sha":"68c3903e61ab12f57e8f6f95abd3032e0fc7bb3f47451b7767aa84422460d85f","merged":true,"message":"Pull Request successfully merged"}
+rebase #33 "accepted"
+  head changed after 2863ms (-1 = not within 30s)
+rebase #37 "accepted"
+  head changed after 2833ms (-1 = not within 30s)
+rebase #42 [{"type":"UNPROCESSABLE","path":["updatePullRequestBranch"],"locations":[{"line":1,"column":44}],"message":"PullRequest::RebaseConflictError"}]
+
+== top conflicts
+#33 OPEN base=sandbox/trunk CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=1808906a(conf-r2 part 1;sig=UNKNOWN_KEY)
+#37 OPEN base=sandbox/conf-r2/1 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=fbb46112(conf-r2 part 2;sig=UNKNOWN_KEY)
+#42 OPEN base=sandbox/conf-r2/2 DIRTY/CONFLICTING canUpdate=true review=null reviews= ci=SUCCESS commits=b31fa04e(conf-r2 part 1;sig=VALID) 33a000ff(conf-r2 part 2;sig=VALID) bbcce779(conf-r2 part 3;sig=VALID)
+merge-async #37 {"merge_method":"squash"} 202 {"status":"pending","details":{"message":"Merge request enqueued.","uuid":"f132c0c1-7891-422e-a34a-b0a98ee2a93f","merge_method":"squash","merge_action":"default","expected_head_sha":"fbb4611250c8ed4573f95f66879ab440ce537e6f2153d8b7ba6082c19ad9e0e2","bypass_rules":false}}
+  -> after 4 polls, 9153ms: 200 {"status":"merged","details":{"message":"Pull request was merged.","sha":"9f5157beae3e991c5d22251ef278644c626214444973344e2b48c4022bd37a9f"}}
+top retargeted after 623 ms
+
+== after merging the middle
+#33 MERGED base=sandbox/trunk UNKNOWN/UNKNOWN canUpdate=true review=null reviews= ci=SUCCESS commits=1808906a(conf-r2 part 1;sig=UNKNOWN_KEY)
+#37 MERGED base=sandbox/conf-r2/1 UNKNOWN/UNKNOWN canUpdate=false review=null reviews= ci=SUCCESS commits=fbb46112(conf-r2 part 2;sig=UNKNOWN_KEY)
+#42 OPEN base=sandbox/trunk DIRTY/CONFLICTING canUpdate=true review=null reviews= ci=SUCCESS commits=b31fa04e(conf-r2 part 1;sig=VALID) 33a000ff(conf-r2 part 2;sig=VALID) bbcce779(conf-r2 part 3;sig=VALID)
+stack [[45,true,[[33,"closed",false],[37,"closed",false],[42,"open",false]]]]

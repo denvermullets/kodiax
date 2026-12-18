@@ -1,0 +1,79 @@
+
+#### notitle
+{ stack: 48, prs: [ 46, 47 ] }
+settle ms 20311
+
+== before
+#46 OPEN base=sandbox/trunk BLOCKED/MERGEABLE canUpdate=false review=REVIEW_REQUIRED reviews= ci=SUCCESS commits=e3fb253f(notitle-r1 part 1;sig=VALID)
+#47 OPEN base=sandbox/notitle-r1/1 BLOCKED/MERGEABLE canUpdate=false review=REVIEW_REQUIRED reviews= ci=SUCCESS commits=40d32f58(notitle-r1 part 2;sig=VALID) d4b11d92(notitle-r1 part 2 second commit;sig=VALID)
+merge-async #47 {"merge_method":"squash"} 202 {"status":"pending","details":{"message":"Merge request enqueued.","uuid":"a65a5f58-26f4-40ad-b380-3326eea4eeca","merge_method":"squash","merge_action":"default","expected_head_sha":"d4b11d923e859c1f8d06b957a735334f98d83ba95c6c79e23a998a0259f9102e","bypass_rules":false}}
+  -> after 1 polls, 2576ms: 200 {"status":"failed","details":{"message":"At least 1 approving review is required by reviewers with write access."}}
+-- trunk after notitle, newest first
+   c8328051 "appr-r2 part 3 (#39)\n\nCo-authored-by: kodiax-athon[bot] <370763944+kodiax-athon[bot]@users.noreply.github.com>"
+   b2971c11 "appr-r2 part 2 (#35)\n\nCo-authored-by: kodiax-athon[bot] <370763944+kodiax-athon[bot]@users.noreply.github.com>"
+   d468442f "appr-r2 part 1 (#30)\n\nCo-authored-by: kodiax-athon[bot] <370763944+kodiax-athon[bot]@users.noreply.github.com>"
+file:///Users/denvermullets/Documents/dev/pers/kodiax/.scratch/kodiax-v1/sandbox/05-titles.mjs:12
+  await trunk(`after ${name}`, 3); if (r.body?.status !== 'merged') throw new Error('did not merge');
+                                                                          ^
+
+Error: did not merge
+    at file:///Users/denvermullets/Documents/dev/pers/kodiax/.scratch/kodiax-v1/sandbox/05-titles.mjs:12:75
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+Node.js v24.13.0
+{ stack: 51, prs: [ 49, 50 ] }
+settle ms 15007
+
+== created
+#49 OPEN base=sandbox/trunk BLOCKED/MERGEABLE canUpdate=false review=REVIEW_REQUIRED reviews= ci=SUCCESS commits=6ae2769a(title-r1 part 1;sig=VALID)
+#50 OPEN base=sandbox/title-r1/1 BLOCKED/MERGEABLE canUpdate=false review=REVIEW_REQUIRED reviews= ci=SUCCESS commits=a274cc8d(title-r1 part 2;sig=VALID) cb1babe6(title-r1 part 2 second commit;sig=VALID)
+
+== before
+#46 OPEN base=sandbox/trunk BLOCKED/MERGEABLE canUpdate=false review=REVIEW_REQUIRED reviews= ci=SUCCESS commits=e3fb253f(notitle-r1 part 1;sig=VALID)
+#47 OPEN base=sandbox/notitle-r1/1 BLOCKED/MERGEABLE canUpdate=false review=REVIEW_REQUIRED reviews= ci=SUCCESS commits=40d32f58(notitle-r1 part 2;sig=VALID) d4b11d92(notitle-r1 part 2 second commit;sig=VALID)
+file:///Users/denvermullets/Documents/dev/pers/kodiax/.scratch/kodiax-v1/sandbox/05-titles.mjs:13
+  if (before.some(p => p.reviewDecision !== 'APPROVED')) throw new Error('both PRs need approval first');
+                                                               ^
+
+Error: both PRs need approval first
+    at file:///Users/denvermullets/Documents/dev/pers/kodiax/.scratch/kodiax-v1/sandbox/05-titles.mjs:13:64
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+Node.js v24.13.0
+
+== before
+#46 OPEN base=sandbox/trunk BLOCKED/MERGEABLE canUpdate=false review=REVIEW_REQUIRED reviews= ci=SUCCESS commits=e3fb253f(notitle-r1 part 1;sig=VALID)
+#47 OPEN base=sandbox/notitle-r1/1 BLOCKED/MERGEABLE canUpdate=false review=REVIEW_REQUIRED reviews= ci=SUCCESS commits=40d32f58(notitle-r1 part 2;sig=VALID) d4b11d92(notitle-r1 part 2 second commit;sig=VALID)
+file:///Users/denvermullets/Documents/dev/pers/kodiax/.scratch/kodiax-v1/sandbox/05-titles.mjs:13
+  if (before.some(p => p.reviewDecision !== 'APPROVED')) throw new Error('both PRs need approval first');
+                                                               ^
+
+Error: both PRs need approval first
+    at file:///Users/denvermullets/Documents/dev/pers/kodiax/.scratch/kodiax-v1/sandbox/05-titles.mjs:13:64
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+Node.js v24.13.0
+approved [ 46, 47 ]
+
+== before
+#46 OPEN base=sandbox/trunk CLEAN/MERGEABLE canUpdate=false review=APPROVED reviews=APPROVED ci=SUCCESS commits=e3fb253f(notitle-r1 part 1;sig=VALID)
+#47 OPEN base=sandbox/notitle-r1/1 CLEAN/MERGEABLE canUpdate=false review=APPROVED reviews=APPROVED ci=SUCCESS commits=40d32f58(notitle-r1 part 2;sig=VALID) d4b11d92(notitle-r1 part 2 second commit;sig=VALID)
+merge-async #47 {"merge_method":"squash"} 202 {"status":"pending","details":{"message":"Merge request enqueued.","uuid":"f1077910-6841-400b-8a87-1dacab6f5391","merge_method":"squash","merge_action":"default","expected_head_sha":"d4b11d923e859c1f8d06b957a735334f98d83ba95c6c79e23a998a0259f9102e","bypass_rules":false}}
+  -> after 3 polls, 7190ms: 200 {"status":"merged","details":{"message":"Pull request was merged.","sha":"55047dc49df8990ae3379a672ab04858690f7c7266aaa6b359f969209a472c25"}}
+   55047dc4 "[sandbox] notitle-r1 part 2 (#47)\n\n* notitle-r1 part 2\n\n* notitle-r1 part 2 second commit\n\n---------\n\nCo-authored-by: kodiax-athon[bot] <370763944+kodiax-athon[bot]@users.noreply.github.com>"
+   edfb0e14 "notitle-r1 part 1 (#46)\n\nCo-authored-by: kodiax-athon[bot] <370763944+kodiax-athon[bot]@users.noreply.github.com>"
+   c8328051 "appr-r2 part 3 (#39)\n\nCo-authored-by: kodiax-athon[bot] <370763944+kodiax-athon[bot]@users.noreply.github.com>"
+approved [ 49, 50 ]
+
+== before
+#49 OPEN base=sandbox/trunk BEHIND/MERGEABLE canUpdate=true review=APPROVED reviews=APPROVED ci=SUCCESS commits=6ae2769a(title-r1 part 1;sig=VALID)
+#50 OPEN base=sandbox/title-r1/1 BEHIND/MERGEABLE canUpdate=false review=APPROVED reviews=APPROVED ci=SUCCESS commits=a274cc8d(title-r1 part 2;sig=VALID) cb1babe6(title-r1 part 2 second commit;sig=VALID)
+
+== rebased
+#49 OPEN base=sandbox/trunk CLEAN/MERGEABLE canUpdate=false review=APPROVED reviews=APPROVED ci=SUCCESS commits=010e7364(title-r1 part 1;sig=UNKNOWN_KEY)
+#50 OPEN base=sandbox/title-r1/1 CLEAN/MERGEABLE canUpdate=false review=APPROVED reviews=APPROVED ci=SUCCESS commits=f397d41b(title-r1 part 2;sig=UNKNOWN_KEY) ae7e9689(title-r1 part 2 second commit;sig=UNKNOWN_KEY)
+merge-async #50 {"merge_method":"squash","commit_title":"CUSTOM TITLE","commit_message":"CUSTOM BODY"} 202 {"status":"pending","details":{"message":"Merge request enqueued.","uuid":"4c206943-5bf5-4fb6-b43d-44236dbac76c","merge_method":"squash","merge_action":"default","expected_head_sha":"ae7e96897f457c6b0c7a516a5b4edabf4aa4fd7630f5d0584631878f6867e422","bypass_rules":false}}
+  -> after 3 polls, 7004ms: 200 {"status":"merged","details":{"message":"Pull request was merged.","sha":"81893c1f5baab03e5c24adf42d7c423a71f0daab00c954cbe95a5d16098b2ae7"}}
+   81893c1f "CUSTOM TITLE\n\nCUSTOM BODY"
+   73b13068 "title-r1 part 1 (#49)\n\nCo-authored-by: kodiax-athon[bot] <370763944+kodiax-athon[bot]@users.noreply.github.com>"
+   55047dc4 "[sandbox] notitle-r1 part 2 (#47)\n\n* notitle-r1 part 2\n\n* notitle-r1 part 2 second commit\n\n---------\n\nCo-authored-by: kodiax-athon[bot] <370763944+kodiax-athon[bot]@users.noreply.github.com>"

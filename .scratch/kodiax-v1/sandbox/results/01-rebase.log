@@ -1,0 +1,44 @@
+{ stack: 8, prs: [ 5, 6, 7 ] }
+settled ms 14750
+
+== fresh
+#5 OPEN base=sandbox/trunk CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=071c107a(rebase-a part 1;sig=VALID)
+#6 OPEN base=sandbox/rebase-a/1 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=af72b1c4(rebase-a part 2;sig=VALID)
+#7 OPEN base=sandbox/rebase-a/2 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=0a55b781(rebase-a part 3;sig=VALID)
+
+== trunk moved
+#5 OPEN base=sandbox/trunk CLEAN/UNKNOWN canUpdate=false review=null reviews= ci=SUCCESS commits=071c107a(rebase-a part 1;sig=VALID)
+#6 OPEN base=sandbox/rebase-a/1 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=af72b1c4(rebase-a part 2;sig=VALID)
+#7 OPEN base=sandbox/rebase-a/2 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=0a55b781(rebase-a part 3;sig=VALID)
+REST update-branch #5 (wrong sha on purpose) 403 Updating a stacked PR's branch via this endpoint is not supported.
+REST update-branch #6 (wrong sha on purpose) 403 Updating a stacked PR's branch via this endpoint is not supported.
+GraphQL REBASE #5 {"data":{"updatePullRequestBranch":{"pullRequest":{"number":5,"headRefOid":"071c107a37d41408f528cb149a28785856377ef96175d58649bc90afb515e783"}}}}
+
+== after rebasing #5
+#5 OPEN base=sandbox/trunk UNKNOWN/UNKNOWN canUpdate=false review=null reviews= ci=SUCCESS commits=071c107a(rebase-a part 1;sig=VALID)
+#6 OPEN base=sandbox/rebase-a/1 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=af72b1c4(rebase-a part 2;sig=VALID)
+#7 OPEN base=sandbox/rebase-a/2 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=0a55b781(rebase-a part 3;sig=VALID)
+GraphQL REBASE #6 {"data":{"updatePullRequestBranch":{"pullRequest":{"number":6,"headRefOid":"af72b1c4ef6d2264aced8659838da12164251b8dec5e2820bdfa4839a6a4eb2a"}}}}
+
+== after rebasing #6
+#5 OPEN base=sandbox/trunk CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=undefined commits=d46d48a8(rebase-a part 1;sig=UNKNOWN_KEY)
+#6 OPEN base=sandbox/rebase-a/1 UNKNOWN/UNKNOWN canUpdate=false review=null reviews= ci=SUCCESS commits=071c107a(rebase-a part 1;sig=VALID) af72b1c4(rebase-a part 2;sig=VALID)
+#7 OPEN base=sandbox/rebase-a/2 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=0a55b781(rebase-a part 3;sig=VALID)
+GraphQL REBASE #7 {"data":{"updatePullRequestBranch":{"pullRequest":{"number":7,"headRefOid":"0a55b78134456ddc546a9870e79b01ef43f5ed1145010d0a083aa227a4f10a22"}}}}
+
+== after rebasing #7
+#5 OPEN base=sandbox/trunk UNSTABLE/MERGEABLE canUpdate=false review=null reviews= ci=PENDING commits=d46d48a8(rebase-a part 1;sig=UNKNOWN_KEY)
+#6 OPEN base=sandbox/rebase-a/1 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=PENDING commits=e48e1aa5(rebase-a part 2;sig=UNKNOWN_KEY)
+#7 OPEN base=sandbox/rebase-a/2 UNKNOWN/UNKNOWN canUpdate=false review=null reviews= ci=SUCCESS commits=071c107a(rebase-a part 1;sig=VALID) 0a55b781(rebase-a part 3;sig=VALID)
+settled ms 23788
+
+== all rebased
+#5 OPEN base=sandbox/trunk CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=d46d48a8(rebase-a part 1;sig=UNKNOWN_KEY)
+#6 OPEN base=sandbox/rebase-a/1 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=e48e1aa5(rebase-a part 2;sig=UNKNOWN_KEY)
+#7 OPEN base=sandbox/rebase-a/2 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=a91b3b41(rebase-a part 3;sig=UNKNOWN_KEY)
+calls { rest: 23, gql: 7, gqlCost: 7 } { rest: 23, gql: 23, gqlCost: 20 }
+5 files [ 'sandbox/rebase-a-1.txt' ]
+6 files [ 'sandbox/rebase-a-2.txt' ]
+7 files [ 'sandbox/rebase-a-3.txt' ]
+
+[exited with code 0]

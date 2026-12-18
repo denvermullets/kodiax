@@ -21,7 +21,7 @@ A label that asks Kodiax to merge the one pull request carrying it. It says noth
 _Avoid_: Merge label, ship label
 
 **Whole-Stack Label**:
-A label that asks Kodiax to merge every pull request in a Stack.
+A label that asks Kodiax to merge every pull request in a Stack together, once all of them are ready. It means the same on any pull request in the Stack and covers ones added later.
 _Avoid_: Stack label, merge-all label
 
 **Merge Rule**:
