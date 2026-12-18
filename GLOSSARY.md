@@ -24,6 +24,10 @@ _Avoid_: Merge label, ship label
 A label that asks Kodiax to merge every pull request in a Stack together, once all of them are ready. It means the same on any pull request in the Stack and covers ones added later.
 _Avoid_: Stack label, merge-all label
 
+**Disabled Label**:
+A label that stops Kodiax acting on a pull request until a person removes it.
+_Avoid_: Pause label, stop label
+
 **Merge Rule**:
 A condition on a pull request paired with extra requirements it must meet before merging. It can add to GitHub's protections but never loosen them.
 _Avoid_: Extra check, custom check, policy

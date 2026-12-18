@@ -12,3 +12,5 @@ What is a queue entry when Stacks exist, and how do Stacks and single PRs share 
 Added from [the Stack label decision](08-stack-merge-semantics.md):
 
 - A Stack may land in several steps: ready PRs from the bottom, runs with the same merge method, or one PR at a time for commit messages. Decide whether it keeps its place in the queue between steps, while checks re-run on the PRs above.
+
+Added from [the parity decision](07-parity-boundaries.md): Kodiax acts on any protected target branch. Kodiak's docs disagree on whether a queue covers a repo or one target branch, and do not say what orders it or breaks a tie between priority labels.

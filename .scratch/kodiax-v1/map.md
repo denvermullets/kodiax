@@ -33,17 +33,17 @@ A build-ready spec for Kodiax v1: a self-hosted GitHub App in Elixir that can re
 - [Can an App drive a Native Stack to merge?](issues/05-drive-a-stack.md): yes; the App rebases each PR bottom-up through GraphQL, then merges with `merge-async`, and approvals survive. GitHub's own stack auto-merge works for Apps but was not seen updating a stale Stack.
 - [What Kodiax adds over GitHub's own stack auto-merge](issues/15-value-over-github-auto-merge.md): Kodiax always does the final merge and never uses GitHub's auto-merge; only its own labels and config request one; all five stack features stay in v1, and the team's risk labels work through parity.
 - [How labels and readiness work across a Stack](issues/08-stack-merge-semantics.md): every PR that would land must be requested and ready; Automerge Labels land ready PRs from the bottom, while a Whole-Stack Label waits and lands the whole Stack together.
+- [Where v1 intentionally differs from Kodiak](issues/07-parity-boundaries.md): every documented key is supported; the differences are rulesets counting as protection, `risk-0` surviving a conflict, checking before disabling after a server error, no `rebase_fast_forward` on Native Stacks, and no GitHub merge queue.
 
 ## Not yet specified
 
 - **Failure and recovery**: restarts mid-merge, missed or duplicate webhooks, GitHub outages. Depends on the queue model and runtime architecture.
 - **API budget on very active repos**: whether rate limits shape the design. The prototype spent about 12 GraphQL and 5 REST calls on a three-PR Stack, mostly polling, against 12,500 of each an hour. What remains depends on how often the queue re-rebases waiting Stacks.
-- **Proving parity**: how we check the documented behaviour without Kodiak's tests. Depends on the parity boundaries.
 - **Move from PoC to company use**: app ownership, permissions, secrets, hosting, security review, order of repos.
-- **GitHub merge queue repos**: how much support v1 needs. Kodiak's changelog lists support for adding pull requests to it, so parity has a claim here. Depends on whether the company uses it and how it treats stacks.
 
 ## Out of scope
 
 - **Billing and a public hosted service**: this is an internal tool.
 - **Web UI design and build**: v2. Only the Decision history it needs is on this map.
 - **Merge trains or batching, merge windows and freezes, dependency rules by package name**: deferred beyond v1.
+- **GitHub merge queue support**: not in v1, as [the parity decision](issues/07-parity-boundaries.md) sets out. Reopen this if a company repo turns out to use it.
