@@ -29,11 +29,11 @@ A label that stops Kodiax acting on a pull request until a person removes it.
 _Avoid_: Pause label, stop label
 
 **Merge Rule**:
-A condition on a pull request paired with extra requirements it must meet before merging. It can add to GitHub's protections but never loosen them.
+Conditions on a pull request paired with extra requirements it must meet before merging when they match. It can add to GitHub's protections but never loosen them.
 _Avoid_: Extra check, custom check, policy
 
 **Label Rule**:
-A condition on a pull request paired with labels Kodiax applies when it matches.
+Conditions on a pull request paired with labels Kodiax keeps on it while they match.
 _Avoid_: Auto label, labeler
 
 **Decision**:
@@ -43,3 +43,19 @@ _Avoid_: Evaluation result, status
 **Kodiak Config**:
 A configuration file written for Kodiak, which Kodiax reads without edits.
 _Avoid_: Legacy config, old config
+
+**Org Config**:
+A configuration file in the organisation's `.github` repository, used only by repositories that have no configuration file of their own.
+_Avoid_: Global config, default config, shared config
+
+**Queue**:
+The ordered line of Queue Entries waiting to merge into one target branch of one repository.
+_Avoid_: Merge queue (GitHub's own feature), merge train
+
+**Queue Entry**:
+One place in a Queue, held by a single pull request or by a whole Stack.
+_Avoid_: Queue item, job, slot
+
+**Front**:
+The Queue Entry that Kodiax is currently bringing up to date and merging.
+_Avoid_: Head (a pull request's source branch), active PR

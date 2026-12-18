@@ -34,16 +34,21 @@ A build-ready spec for Kodiax v1: a self-hosted GitHub App in Elixir that can re
 - [What Kodiax adds over GitHub's own stack auto-merge](issues/15-value-over-github-auto-merge.md): Kodiax always does the final merge and never uses GitHub's auto-merge; only its own labels and config request one; all five stack features stay in v1, and the team's risk labels work through parity.
 - [How labels and readiness work across a Stack](issues/08-stack-merge-semantics.md): every PR that would land must be requested and ready; Automerge Labels land ready PRs from the bottom, while a Whole-Stack Label waits and lands the whole Stack together.
 - [Where v1 intentionally differs from Kodiak](issues/07-parity-boundaries.md): every documented key is supported; the differences are rulesets counting as protection, `risk-0` surviving a conflict, checking before disabling after a server error, no `rebase_fast_forward` on Native Stacks, and no GitHub merge queue.
+- [How config files are found and combined](issues/06-config-resolution.md): one file applies and nothing overlays: `.kodiax.toml`, then the Kodiak Config, then the Org Config; it is read from the base branch, or the trunk for a Stack, and an invalid file stops Kodiax until fixed.
+- [When and how branches are updated](issues/10-branch-updates.md): as late as possible and with merge commits by default, for single PRs and Stacks alike; `update.method = "rebase"` is the opt-in, and cannot be used where signed commits are required.
+- [How the queue orders PRs and Stacks](issues/09-queue-model.md): one Queue per target branch, ordered by when each entry became eligible; a Stack takes one place, the Front holds only on strict trunks, and anything that drops out rejoins at the back.
+- [Is one Queue Entry per CI run fast enough?](issues/17-queue-throughput.md): accepted for v1 without measuring; batching is reconsidered later if a Queue cannot keep up.
+- [The shape of Merge Rules and Label Rules](issues/11-merge-and-label-rules.md): rules match on author, team, paths, labels, target branch or being in a Stack, and only add requirements, judged per PR; a separate `kodiax/merge-rules` check lets GitHub enforce them; Label Rules share the conditions and come after v1.
 
 ## Not yet specified
 
-- **Failure and recovery**: restarts mid-merge, missed or duplicate webhooks, GitHub outages. Depends on the queue model and runtime architecture.
-- **API budget on very active repos**: whether rate limits shape the design. The prototype spent about 12 GraphQL and 5 REST calls on a three-PR Stack, mostly polling, against 12,500 of each an hour. What remains depends on how often the queue re-rebases waiting Stacks.
-- **Move from PoC to company use**: app ownership, permissions, secrets, hosting, security review, order of repos.
+- **Failure and recovery**: restarts mid-merge, missed or duplicate webhooks, GitHub outages. Depends on the runtime architecture.
+- **API budget on very active repos**: whether rate limits shape the design. The prototype spent about 12 GraphQL and 5 REST calls on a three-PR Stack, mostly polling, against 12,500 of each an hour. By default only the Front is updated, so waiting Stacks cost little; what remains depends on polling and on how evaluation is triggered.
+- **Move from PoC to company use**: app ownership, permissions, secrets, hosting, security review, order of repos. Merge Rules that name teams also need permission to read org members, and an organisation to test in.
 
 ## Out of scope
 
 - **Billing and a public hosted service**: this is an internal tool.
 - **Web UI design and build**: v2. Only the Decision history it needs is on this map.
-- **Merge trains or batching, merge windows and freezes, dependency rules by package name**: deferred beyond v1.
+- **Merge trains or batching, merge windows and freezes, dependency rules by package name**: deferred beyond v1. Reconsider batching if [one entry per CI run](issues/17-queue-throughput.md) proves too slow.
 - **GitHub merge queue support**: not in v1, as [the parity decision](issues/07-parity-boundaries.md) sets out. Reopen this if a company repo turns out to use it.

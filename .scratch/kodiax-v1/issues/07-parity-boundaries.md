@@ -32,6 +32,7 @@ Decided with the user on 2026-12-18. v1 supports every documented key, deprecate
 | Server error during a merge | Adds `kodiak:disabled` | Checks whether the PR merged first. Adds `kodiax:disabled` only if it did not, or the result is unclear. Also respects `kodiak:disabled` |
 | `rebase_fast_forward` | Supported | Unsupported on Native Stacks, because `merge-async` does not offer it |
 | GitHub merge queue | Adds PRs to it | Not in v1. Does nothing on branches that require it, and says so on the PR |
+| Queue order, where the trunk does not require up-to-date branches | First come, first served | Each entry lands as soon as it is ready. Added by [the queue decision](09-queue-model.md) |
 
 **Choices where the docs are unclear**
 
