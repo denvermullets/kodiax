@@ -66,6 +66,7 @@ Coverage: 38 keys including `version`. No documented key controls the disable la
 - If a repo has no config, Kodiak looks in the org's `.github` repository; Kodiak must be installed on that repo too. [CR]
 - Preconditions for acting on a PR: app installed on the repo, a config exists, branch protection exists on the target branch. Without protection Kodiak does nothing and says so. [CR, T, CL 0.5.0]
 - A parse or validation error surfaces as a configuration error with a details page. [CL 0.5.0]
+- Config is read from the PR's base branch, not the repo's default branch. [CL 0.41.0, added 2026-12-18]
 - Minimal valid config is `version = 1`. [Q, CR]
 - Webhook events carry no config; config is read from the repo at evaluation time (implied by Contents permission use). [P]
 

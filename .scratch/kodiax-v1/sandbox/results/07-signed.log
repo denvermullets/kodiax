@@ -1,0 +1,99 @@
+rules [{"type":"deletion","ruleset_source_type":"Repository","ruleset_source":"denvermullets/kodiax","ruleset_id":29917529},{"type":"non_fast_forward","ruleset_source_type":"Repository","ruleset_source":"denvermullets/kodiax","ruleset_id":29917529},{"type":"required_status_checks","parameters":{"strict_required_status_checks_policy":true,"do_not_enforce_on_create":false,"required_status_checks":[{"context":"test","integration_id":15368}]},"ruleset_source_type":"Repository","ruleset_source":"denvermullets/kodiax","ruleset_id":29917529},{"type":"pull_request","parameters":{"required_approving_review_count":0,"dismiss_stale_reviews_on_push":true,"required_reviewers":[],"require_code_owner_review":false,"require_last_push_approval":false,"required_review_thread_resolution":false,"require_extra_approval_for_unattributed_changes":true,"allowed_merge_methods":["merge","squash","rebase"]},"ruleset_source_type":"Repository","ruleset_source":"denvermullets/kodiax","ruleset_id":29917529},{"type":"required_signatures","ruleset_source_type":"Repository","ruleset_source":"denvermullets/kodiax","ruleset_id":29917529}]
+mover 76 stacks [{"stack":71,"prs":[64,68]},{"stack":74,"prs":[66,70]},{"stack":75,"prs":[67,72]},{"stack":73,"prs":[65,69]}]
+mover merge {"sha":"ccf2db16ef8490f526a1b825042395dd3f7f925e105cf5916d970c7121ecb064","merged":true,"message":"Pull Request successfully merged"}
+
+#### update by MERGE, land by squash
+
+== stale
+#64 OPEN base=sandbox/trunk BEHIND/UNKNOWN canUpdate=true review=null reviews= ci=SUCCESS commits=e1da3c59(sig-merge-squash-r1 part 1;sig=VALID)
+#68 OPEN base=sandbox/sig-merge-squash-r1/1 BEHIND/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=d1495bea(sig-merge-squash-r1 part 2;sig=VALID)
+MERGE #64: new head after 2216ms
+MERGE #68: new head after 2548ms
+
+== updated
+#64 OPEN base=sandbox/trunk CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=e1da3c59(sig-merge-squash-r1 part 1;sig=VALID) b8ae74d7(Merge branch 'sandbox/trunk' into sandbox/sig-merge-squash-r1/1;sig=VALID)
+#68 OPEN base=sandbox/sig-merge-squash-r1/1 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=d1495bea(sig-merge-squash-r1 part 2;sig=VALID) d3b4954b(Merge branch 'sandbox/sig-merge-squash-r1/1' into sandbox/sig-merge-s…;sig=VALID)
+merge-async #68 {"merge_method":"squash"} 202 {"status":"pending","details":{"message":"Merge request enqueued.","uuid":"5ee4c369-5797-4c07-80a1-d33fb54660f4","merge_method":"squash","merge_action":"default","expected_head_sha":"d3b4954b6776091b076987992ff74c94e4b5cb33087f81dcab8d3886639ece34","bypass_rules":false}}
+  -> after 3 polls, 6998ms: 200 {"status":"merged","details":{"message":"Pull request was merged.","sha":"d1bb803ad827e383ec0b13abc46be8012381c59dfc0155157086ad6cdd08a20c"}}
+
+== after landing attempt
+#64 MERGED base=sandbox/trunk UNKNOWN/UNKNOWN canUpdate=true review=null reviews= ci=SUCCESS commits=e1da3c59(sig-merge-squash-r1 part 1;sig=VALID) b8ae74d7(Merge branch 'sandbox/trunk' into sandbox/sig-merge-squash-r1/1;sig=VALID)
+#68 MERGED base=sandbox/sig-merge-squash-r1/1 UNKNOWN/UNKNOWN canUpdate=false review=null reviews= ci=SUCCESS commits=d1495bea(sig-merge-squash-r1 part 2;sig=VALID) d3b4954b(Merge branch 'sandbox/sig-merge-squash-r1/1' into sandbox/sig-merge-s…;sig=VALID)
+   trunk d1bb803a parents=1 valid sig-merge-squash-r1 part 2 (#68)
+   trunk a48e8363 parents=1 valid sig-merge-squash-r1 part 1 (#64)
+   trunk ccf2db16 parents=1 valid mover r1 (#76)
+   trunk 81893c1f parents=1 valid CUSTOM TITLE
+   trunk 73b13068 parents=1 valid title-r1 part 1 (#49)
+   trunk 55047dc4 parents=1 valid [sandbox] notitle-r1 part 2 (#47)
+
+#### update by MERGE, land by merge
+
+== stale
+#66 OPEN base=sandbox/trunk UNKNOWN/UNKNOWN canUpdate=true review=null reviews= ci=SUCCESS commits=5ccd409b(sig-merge-merge-r1 part 1;sig=VALID)
+#70 OPEN base=sandbox/sig-merge-merge-r1/1 BEHIND/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=8431bb15(sig-merge-merge-r1 part 2;sig=VALID)
+MERGE #66: new head after 2022ms
+MERGE #70: new head after 2478ms
+
+== updated
+#66 OPEN base=sandbox/trunk CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=5ccd409b(sig-merge-merge-r1 part 1;sig=VALID) f2ea9c87(Merge branch 'sandbox/trunk' into sandbox/sig-merge-merge-r1/1;sig=VALID)
+#70 OPEN base=sandbox/sig-merge-merge-r1/1 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=8431bb15(sig-merge-merge-r1 part 2;sig=VALID) cd271edb(Merge branch 'sandbox/sig-merge-merge-r1/1' into sandbox/sig-merge-me…;sig=VALID)
+merge-async #70 {"merge_method":"merge"} 202 {"status":"pending","details":{"message":"Merge request enqueued.","uuid":"12842147-e6c0-43cd-9642-0bc0b89b41c3","merge_method":"merge","merge_action":"default","expected_head_sha":"cd271edbc02facf6dc64fef269152cbb259efc57d1e3e8ac8208724691fc78b8","bypass_rules":false}}
+  -> after 4 polls, 9311ms: 200 {"status":"merged","details":{"message":"Pull request was merged.","sha":"3e141250620f42e998e0e28d1b7ccd780bc7ba00411aeb5e1290c27457e91179"}}
+
+== after landing attempt
+#66 MERGED base=sandbox/trunk UNKNOWN/UNKNOWN canUpdate=true review=null reviews= ci=SUCCESS commits=5ccd409b(sig-merge-merge-r1 part 1;sig=VALID) f2ea9c87(Merge branch 'sandbox/trunk' into sandbox/sig-merge-merge-r1/1;sig=VALID)
+#70 MERGED base=sandbox/sig-merge-merge-r1/1 UNKNOWN/UNKNOWN canUpdate=false review=null reviews= ci=SUCCESS commits=8431bb15(sig-merge-merge-r1 part 2;sig=VALID) cd271edb(Merge branch 'sandbox/sig-merge-merge-r1/1' into sandbox/sig-merge-me…;sig=VALID)
+   trunk 3e141250 parents=2 valid Merge pull request #70 from denvermullets/sandbox/sig-merge-merge-r1/2
+   trunk fc44a188 parents=2 valid Merge pull request #66 from denvermullets/sandbox/sig-merge-merge-r1/1
+   trunk cd271edb parents=2 valid Merge branch 'sandbox/sig-merge-merge-r1/1' into sandbox/sig-merge-merge-r1/2
+   trunk f2ea9c87 parents=2 valid Merge branch 'sandbox/trunk' into sandbox/sig-merge-merge-r1/1
+   trunk d1bb803a parents=1 valid sig-merge-squash-r1 part 2 (#68)
+   trunk a48e8363 parents=1 valid sig-merge-squash-r1 part 1 (#64)
+
+#### update by REBASE, land by squash
+
+== stale
+#67 OPEN base=sandbox/trunk UNKNOWN/UNKNOWN canUpdate=true review=null reviews= ci=SUCCESS commits=1d64bd3e(sig-rebase-squash-r1 part 1;sig=VALID)
+#72 OPEN base=sandbox/sig-rebase-squash-r1/1 BEHIND/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=4b6f6d25(sig-rebase-squash-r1 part 2;sig=VALID)
+REBASE #67: new head after 2383ms
+REBASE #72: new head after 2245ms
+
+== updated
+#67 OPEN base=sandbox/trunk BLOCKED/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=4ffd981d(sig-rebase-squash-r1 part 1;sig=UNKNOWN_KEY)
+#72 OPEN base=sandbox/sig-rebase-squash-r1/1 BLOCKED/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=eaae9bb3(sig-rebase-squash-r1 part 2;sig=UNKNOWN_KEY)
+merge-async #72 {"merge_method":"squash"} 202 {"status":"pending","details":{"message":"Merge request enqueued.","uuid":"45a18234-c4ce-4ec8-8572-12b3c3775345","merge_method":"squash","merge_action":"default","expected_head_sha":"eaae9bb38838e8cbb5b016ae0fbf86e21d145b0126729cab41fd3bbe1027c7de","bypass_rules":false}}
+  -> after 1 polls, 2499ms: 200 {"status":"failed","details":{"message":"Commits must have verified signatures."}}
+
+== after landing attempt
+#67 OPEN base=sandbox/trunk BLOCKED/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=4ffd981d(sig-rebase-squash-r1 part 1;sig=UNKNOWN_KEY)
+#72 OPEN base=sandbox/sig-rebase-squash-r1/1 BLOCKED/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=eaae9bb3(sig-rebase-squash-r1 part 2;sig=UNKNOWN_KEY)
+   trunk 3e141250 parents=2 valid Merge pull request #70 from denvermullets/sandbox/sig-merge-merge-r1/2
+   trunk fc44a188 parents=2 valid Merge pull request #66 from denvermullets/sandbox/sig-merge-merge-r1/1
+   trunk cd271edb parents=2 valid Merge branch 'sandbox/sig-merge-merge-r1/1' into sandbox/sig-merge-merge-r1/2
+   trunk f2ea9c87 parents=2 valid Merge branch 'sandbox/trunk' into sandbox/sig-merge-merge-r1/1
+   trunk d1bb803a parents=1 valid sig-merge-squash-r1 part 2 (#68)
+   trunk a48e8363 parents=1 valid sig-merge-squash-r1 part 1 (#64)
+
+#### update by REBASE, land by merge
+
+== stale
+#65 OPEN base=sandbox/trunk UNKNOWN/UNKNOWN canUpdate=true review=null reviews= ci=SUCCESS commits=95fd11f5(sig-rebase-merge-r1 part 1;sig=VALID)
+#69 OPEN base=sandbox/sig-rebase-merge-r1/1 BEHIND/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=1c8e351a(sig-rebase-merge-r1 part 2;sig=VALID)
+REBASE #65: new head after 2037ms
+REBASE #69: new head after 2139ms
+
+== updated
+#65 OPEN base=sandbox/trunk BLOCKED/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=e20ee105(sig-rebase-merge-r1 part 1;sig=UNKNOWN_KEY)
+#69 OPEN base=sandbox/sig-rebase-merge-r1/1 BLOCKED/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=e062ad85(sig-rebase-merge-r1 part 2;sig=UNKNOWN_KEY)
+merge-async #69 {"merge_method":"merge"} 202 {"status":"pending","details":{"message":"Merge request enqueued.","uuid":"b8b814c8-0f14-4805-8fd0-0f9f8bf7b079","merge_method":"merge","merge_action":"default","expected_head_sha":"e062ad8582d8ccc3b4325e55a095608e726b54b9475b4b034bd26cfe948cecd7","bypass_rules":false}}
+  -> after 2 polls, 4814ms: 200 {"status":"failed","details":{"message":"Commits must have verified signatures."}}
+
+== after landing attempt
+#65 OPEN base=sandbox/trunk BLOCKED/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=e20ee105(sig-rebase-merge-r1 part 1;sig=UNKNOWN_KEY)
+#69 OPEN base=sandbox/sig-rebase-merge-r1/1 BLOCKED/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=e062ad85(sig-rebase-merge-r1 part 2;sig=UNKNOWN_KEY)
+   trunk 3e141250 parents=2 valid Merge pull request #70 from denvermullets/sandbox/sig-merge-merge-r1/2
+   trunk fc44a188 parents=2 valid Merge pull request #66 from denvermullets/sandbox/sig-merge-merge-r1/1
+   trunk cd271edb parents=2 valid Merge branch 'sandbox/sig-merge-merge-r1/1' into sandbox/sig-merge-merge-r1/2
+   trunk f2ea9c87 parents=2 valid Merge branch 'sandbox/trunk' into sandbox/sig-merge-merge-r1/1
+   trunk d1bb803a parents=1 valid sig-merge-squash-r1 part 2 (#68)
+   trunk a48e8363 parents=1 valid sig-merge-squash-r1 part 1 (#64)

@@ -1,0 +1,89 @@
+rules on trunk2 []
+{"sq":{"stack":62,"prs":[53,56,59]},"mg":{"stack":63,"prs":[54,57,61]},"mu":{"stack":60,"prs":[52,55,58]}}
+
+#### rebase bottom two only, land the middle PR, method squash
+
+== stale
+#53 OPEN base=sandbox/trunk2 UNKNOWN/UNKNOWN canUpdate=false review=null reviews= ci=SUCCESS commits=ccc9cbd9(psquash-r1 part 1;sig=VALID)
+#56 OPEN base=sandbox/psquash-r1/1 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=edd56d07(psquash-r1 part 2;sig=VALID)
+#59 OPEN base=sandbox/psquash-r1/2 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=e7ab9416(psquash-r1 part 3;sig=VALID)
+REBASE #53: new head after 2140ms
+REBASE #56: new head after 1985ms
+
+== bottom two rebased, top skipped
+#53 OPEN base=sandbox/trunk2 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=716b0b38(psquash-r1 part 1;sig=UNKNOWN_KEY)
+#56 OPEN base=sandbox/psquash-r1/1 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=12185ca4(psquash-r1 part 2;sig=UNKNOWN_KEY)
+#59 OPEN base=sandbox/psquash-r1/2 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=ccc9cbd9(psquash-r1 part 1;sig=VALID) edd56d07(psquash-r1 part 2;sig=VALID) e7ab9416(psquash-r1 part 3;sig=VALID)
+   #53 files sandbox/psquash-r1-1.txt
+   #56 files sandbox/psquash-r1-2.txt
+   #59 files sandbox/psquash-r1-1.txt sandbox/psquash-r1-2.txt sandbox/psquash-r1-3.txt
+merge-async #56 {"merge_method":"squash"} 202 {"status":"pending","details":{"message":"Merge request enqueued.","uuid":"5f989db3-7578-4a76-ad1f-c7e3de74744f","merge_method":"squash","merge_action":"default","expected_head_sha":"12185ca4fe5f2a1376368e2999e6ca00068521536f910d137b0a03d5fc6a9b5e","bypass_rules":false}}
+  -> after 4 polls, 9291ms: 200 {"status":"merged","details":{"message":"Pull request was merged.","sha":"4be3b1fcc43e7b9c72f866d0acf13ae1e044e15ff23ad370a7b802a12cec390c"}}
+top PR head changed: true 2962ms
+
+== after landing
+#53 MERGED base=sandbox/trunk2 UNKNOWN/UNKNOWN canUpdate=false review=null reviews= ci=SUCCESS commits=716b0b38(psquash-r1 part 1;sig=UNKNOWN_KEY)
+#56 MERGED base=sandbox/psquash-r1/1 UNKNOWN/UNKNOWN canUpdate=false review=null reviews= ci=SUCCESS commits=12185ca4(psquash-r1 part 2;sig=UNKNOWN_KEY)
+#59 OPEN base=sandbox/trunk2 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=e5f99c0f(psquash-r1 part 2 (#56);sig=VALID) 079e8cd7(psquash-r1 part 3;sig=VALID)
+   #59 files sandbox/psquash-r1-3.txt
+   trunk2 4be3b1fc parents=1 valid psquash-r1 part 2 (#56)
+   trunk2 e9b377a9 parents=1 valid psquash-r1 part 1 (#53)
+   trunk2 d231724f parents=1 valid move trunk2 for r1
+   trunk2 81893c1f parents=1 valid CUSTOM TITLE
+   trunk2 73b13068 parents=1 valid title-r1 part 1 (#49)
+   trunk2 55047dc4 parents=1 valid [sandbox] notitle-r1 part 2 (#47)
+
+#### rebase bottom two only, land the middle PR, method merge
+
+== stale
+#54 OPEN base=sandbox/trunk2 UNKNOWN/UNKNOWN canUpdate=false review=null reviews= ci=SUCCESS commits=30fda4a7(pmerge-r1 part 1;sig=VALID)
+#57 OPEN base=sandbox/pmerge-r1/1 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=88f0d359(pmerge-r1 part 2;sig=VALID)
+#61 OPEN base=sandbox/pmerge-r1/2 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=6935864d(pmerge-r1 part 3;sig=VALID)
+REBASE #54: new head after 1996ms
+REBASE #57: new head after 2086ms
+
+== bottom two rebased, top skipped
+#54 OPEN base=sandbox/trunk2 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=b6b7276b(pmerge-r1 part 1;sig=UNKNOWN_KEY)
+#57 OPEN base=sandbox/pmerge-r1/1 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=a0f414e1(pmerge-r1 part 2;sig=UNKNOWN_KEY)
+#61 OPEN base=sandbox/pmerge-r1/2 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=30fda4a7(pmerge-r1 part 1;sig=VALID) 88f0d359(pmerge-r1 part 2;sig=VALID) 6935864d(pmerge-r1 part 3;sig=VALID)
+   #54 files sandbox/pmerge-r1-1.txt
+   #57 files sandbox/pmerge-r1-2.txt
+   #61 files sandbox/pmerge-r1-1.txt sandbox/pmerge-r1-2.txt sandbox/pmerge-r1-3.txt
+merge-async #57 {"merge_method":"merge"} 202 {"status":"pending","details":{"message":"Merge request enqueued.","uuid":"9d453a80-bb89-4899-b6c1-3986ded43b09","merge_method":"merge","merge_action":"default","expected_head_sha":"a0f414e1a6f3a9e9cc51a2cdf68399246d6cd8b3885f982cb4f34ff7016f4fcc","bypass_rules":false}}
+  -> after 4 polls, 9689ms: 200 {"status":"merged","details":{"message":"Pull request was merged.","sha":"be838da25254e0ccb76652f5dd47740b7a2a290b54f0d9587807854e3de9e5e7"}}
+top PR head changed: true 2889ms
+
+== after landing
+#54 MERGED base=sandbox/trunk2 UNKNOWN/UNKNOWN canUpdate=false review=null reviews= ci=SUCCESS commits=b6b7276b(pmerge-r1 part 1;sig=UNKNOWN_KEY)
+#57 MERGED base=sandbox/pmerge-r1/1 UNKNOWN/UNKNOWN canUpdate=false review=null reviews= ci=SUCCESS commits=a0f414e1(pmerge-r1 part 2;sig=UNKNOWN_KEY)
+#61 OPEN base=sandbox/trunk2 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=a83bfb95(Merge pull request #57 from denvermullets/sandbox/pmerge-r1/2;sig=VALID) b7f841dd(pmerge-r1 part 3;sig=VALID)
+   #61 files sandbox/pmerge-r1-3.txt
+   trunk2 be838da2 parents=2 valid Merge pull request #57 from denvermullets/sandbox/pmerge-r1/2
+   trunk2 4f65af71 parents=2 valid Merge pull request #54 from denvermullets/sandbox/pmerge-r1/1
+   trunk2 a0f414e1 parents=1 unknown_key pmerge-r1 part 2
+   trunk2 b6b7276b parents=1 unknown_key pmerge-r1 part 1
+   trunk2 4be3b1fc parents=1 valid psquash-r1 part 2 (#56)
+   trunk2 e9b377a9 parents=1 valid psquash-r1 part 1 (#53)
+
+#### update the whole Stack with MERGE, then land it, method squash
+MERGE #52: new head after 1942ms
+MERGE #55: new head after 2490ms
+MERGE #58: new head after 2110ms
+
+== updated by merge
+#52 OPEN base=sandbox/trunk2 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=b57ae5a9(mupd-r1 part 1;sig=VALID) c3005c00(Merge branch 'sandbox/trunk2' into sandbox/mupd-r1/1;sig=VALID)
+#55 OPEN base=sandbox/mupd-r1/1 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=d3c0d04b(mupd-r1 part 2;sig=VALID) e7dfd692(Merge branch 'sandbox/mupd-r1/1' into sandbox/mupd-r1/2;sig=VALID)
+#58 OPEN base=sandbox/mupd-r1/2 CLEAN/MERGEABLE canUpdate=false review=null reviews= ci=SUCCESS commits=9fb97e31(mupd-r1 part 3;sig=VALID) 93f748ed(Merge branch 'sandbox/mupd-r1/2' into sandbox/mupd-r1/3;sig=VALID)
+merge-async #58 {"merge_method":"squash"} 202 {"status":"pending","details":{"message":"Merge request enqueued.","uuid":"680b4924-771e-4eb9-9274-d319fc9c6853","merge_method":"squash","merge_action":"default","expected_head_sha":"93f748edb710cdbed7cc9fa363d82b2ee1e4548e0e55dd6a32a7d06976799580","bypass_rules":false}}
+  -> after 4 polls, 9098ms: 200 {"status":"merged","details":{"message":"Pull request was merged.","sha":"4174dd42aedb0984227235742e8ec647d24e4fbf547265d5a03e60e1fe2daebe"}}
+
+== after landing attempt
+#52 MERGED base=sandbox/trunk2 UNKNOWN/UNKNOWN canUpdate=false review=null reviews= ci=SUCCESS commits=b57ae5a9(mupd-r1 part 1;sig=VALID) c3005c00(Merge branch 'sandbox/trunk2' into sandbox/mupd-r1/1;sig=VALID)
+#55 MERGED base=sandbox/mupd-r1/1 UNKNOWN/UNKNOWN canUpdate=false review=null reviews= ci=SUCCESS commits=d3c0d04b(mupd-r1 part 2;sig=VALID) e7dfd692(Merge branch 'sandbox/mupd-r1/1' into sandbox/mupd-r1/2;sig=VALID)
+#58 MERGED base=sandbox/mupd-r1/2 UNKNOWN/UNKNOWN canUpdate=false review=null reviews= ci=SUCCESS commits=9fb97e31(mupd-r1 part 3;sig=VALID) 93f748ed(Merge branch 'sandbox/mupd-r1/2' into sandbox/mupd-r1/3;sig=VALID)
+   trunk2 4174dd42 parents=1 valid mupd-r1 part 3 (#58)
+   trunk2 4cfc8fc1 parents=1 valid mupd-r1 part 2 (#55)
+   trunk2 7a785f46 parents=1 valid mupd-r1 part 1 (#52)
+   trunk2 be838da2 parents=2 valid Merge pull request #57 from denvermullets/sandbox/pmerge-r1/2
+   trunk2 4f65af71 parents=2 valid Merge pull request #54 from denvermullets/sandbox/pmerge-r1/1
+   trunk2 a0f414e1 parents=1 unknown_key pmerge-r1 part 2

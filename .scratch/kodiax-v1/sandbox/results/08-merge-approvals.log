@@ -1,0 +1,35 @@
+rules deletion non_fast_forward required_status_checks pull_request {"required_approving_review_count":1,"dismiss_stale_reviews_on_push":true,"required_reviewers":[],"require_code_owner_review":false,"require_last_push_approval":false,"required_review_thread_resolution":false,"require_extra_approval_for_unattributed_changes":true,"allowed_merge_methods":["merge","squash","rebase"]}
+
+== before
+#65 OPEN base=sandbox/trunk CLEAN/MERGEABLE canUpdate=false review=APPROVED reviews=APPROVED ci=SUCCESS commits=e20ee105(sig-rebase-merge-r1 part 1;sig=UNKNOWN_KEY)
+#69 OPEN base=sandbox/sig-rebase-merge-r1/1 CLEAN/MERGEABLE canUpdate=false review=APPROVED reviews=APPROVED ci=SUCCESS commits=e062ad85(sig-rebase-merge-r1 part 2;sig=UNKNOWN_KEY)
+#67 OPEN base=sandbox/trunk CLEAN/MERGEABLE canUpdate=false review=APPROVED reviews=APPROVED ci=SUCCESS commits=4ffd981d(sig-rebase-squash-r1 part 1;sig=UNKNOWN_KEY)
+#72 OPEN base=sandbox/sig-rebase-squash-r1/1 CLEAN/MERGEABLE canUpdate=false review=APPROVED reviews=APPROVED ci=SUCCESS commits=eaae9bb3(sig-rebase-squash-r1 part 2;sig=UNKNOWN_KEY)
+merge-async #69 {"merge_method":"squash"} 202 {"status":"pending","details":{"message":"Merge request enqueued.","uuid":"fb13be12-eb11-446f-9a45-c72039c0ce3a","merge_method":"squash","merge_action":"default","expected_head_sha":"e062ad8582d8ccc3b4325e55a095608e726b54b9475b4b034bd26cfe948cecd7","bypass_rules":false}}
+  -> after 4 polls, 9159ms: 200 {"status":"merged","details":{"message":"Pull request was merged.","sha":"2ff82d22b159ea111e7beca474e41985ecf63becbfbaf588c00d925c286247ed"}}
+
+== stale
+#67 OPEN base=sandbox/trunk UNKNOWN/UNKNOWN canUpdate=true review=APPROVED reviews=APPROVED ci=SUCCESS commits=4ffd981d(sig-rebase-squash-r1 part 1;sig=UNKNOWN_KEY)
+#72 OPEN base=sandbox/sig-rebase-squash-r1/1 BEHIND/MERGEABLE canUpdate=false review=APPROVED reviews=APPROVED ci=SUCCESS commits=eaae9bb3(sig-rebase-squash-r1 part 2;sig=UNKNOWN_KEY)
+   #67 reviews [["APPROVED","4ffd981d"]]
+   #72 reviews [["APPROVED","eaae9bb3"]]
+MERGE #67: new head after 2204ms
+MERGE #72: new head after 2371ms
+
+== updated by merge: are approvals still there?
+#67 OPEN base=sandbox/trunk CLEAN/MERGEABLE canUpdate=false review=APPROVED reviews=APPROVED ci=SUCCESS commits=4ffd981d(sig-rebase-squash-r1 part 1;sig=UNKNOWN_KEY) 538e94d2(Merge branch 'sandbox/trunk' into sandbox/sig-rebase-squash-r1/1;sig=VALID)
+#72 OPEN base=sandbox/sig-rebase-squash-r1/1 CLEAN/MERGEABLE canUpdate=false review=APPROVED reviews=APPROVED ci=SUCCESS commits=eaae9bb3(sig-rebase-squash-r1 part 2;sig=UNKNOWN_KEY) 6d12c43c(Merge branch 'sandbox/sig-rebase-squash-r1/1' into sandbox/sig-rebase…;sig=VALID)
+   #67 reviews [["APPROVED","538e94d2"]]
+   #72 reviews [["APPROVED","6d12c43c"]]
+merge-async #72 {"merge_method":"rebase"} 202 {"status":"pending","details":{"message":"Merge request enqueued.","uuid":"5bcecd30-080b-49b2-af55-490a66f43429","merge_method":"rebase","merge_action":"default","expected_head_sha":"6d12c43c56b98bf6f6a86e803d117b54150d1b8333e28a1c8cc234616a651a95","bypass_rules":false}}
+  -> after 3 polls, 6923ms: 200 {"status":"merged","details":{"message":"Pull request was merged.","sha":"2ee3f7eb6411c07e669db2a6e79b0dd541006e6ede4ba7f552224f5dd37440a4"}}
+
+== after landing by rebase
+#67 MERGED base=sandbox/trunk UNKNOWN/UNKNOWN canUpdate=true review=APPROVED reviews=APPROVED ci=SUCCESS commits=4ffd981d(sig-rebase-squash-r1 part 1;sig=UNKNOWN_KEY) 538e94d2(Merge branch 'sandbox/trunk' into sandbox/sig-rebase-squash-r1/1;sig=VALID)
+#72 MERGED base=sandbox/sig-rebase-squash-r1/1 UNKNOWN/UNKNOWN canUpdate=false review=REVIEW_REQUIRED reviews=APPROVED ci=SUCCESS commits=eaae9bb3(sig-rebase-squash-r1 part 2;sig=UNKNOWN_KEY) 6d12c43c(Merge branch 'sandbox/sig-rebase-squash-r1/1' into sandbox/sig-rebase…;sig=VALID)
+   trunk 2ee3f7eb parents=1 unknown_key sig-rebase-squash-r1 part 2
+   trunk a6692109 parents=1 unknown_key sig-rebase-squash-r1 part 1
+   trunk 2ff82d22 parents=1 valid sig-rebase-merge-r1 part 2 (#69)
+   trunk 539a00f5 parents=1 valid sig-rebase-merge-r1 part 1 (#65)
+   trunk 3e141250 parents=2 valid Merge pull request #70 from denvermullets/sandbox/sig-merge-merge-r1/2
+   trunk fc44a188 parents=2 valid Merge pull request #66 from denvermullets/sandbox/sig-merge-merge-r1/1
