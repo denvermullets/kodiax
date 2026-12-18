@@ -26,20 +26,37 @@ pbcopy < ~/.config/kodiax/webhook-secret
 
 https://github.com/settings/apps/new?name=kodiax&url=https://github.com&public=false&webhook_active=true&contents=write&pull_requests=write&checks=read&statuses=read&metadata=read&events[]=pull_request&events[]=pull_request_review&events[]=check_run&events[]=check_suite&events[]=status&events[]=push
 
-- [ ] Check the form against this table, then create the App:
+- [ ] Check the top of the form:
 
 | Field | Value |
 |---|---|
-| Name | `kodiax` (names are unique across GitHub; if it's taken, use another) |
+| GitHub App name | `kodiax` (names are unique across GitHub; if it's taken, use another) |
 | Homepage URL | anything, e.g. `https://github.com` |
 | Callback URL, OAuth, Setup URL | leave blank or off |
 | Webhook | Active |
 | Webhook URL | `https://<your ngrok domain>/webhooks` (domain: https://dashboard.ngrok.com/domains) |
 | Webhook secret | paste from the clipboard |
-| **Read and write** permissions | Contents, Pull requests |
-| **Read-only** permissions | Checks, Commit statuses, Metadata |
-| Events | Pull request, Pull request review, Check run, Check suite, Status, Push |
-| Where can it be installed | Only on this account |
+
+- [ ] **Permissions**: click **Repository permissions** to expand it, and set these five (listed alphabetically, as on GitHub). Leave every other row on "No access":
+
+| Repository permission | Access |
+|---|---|
+| Checks | Read-only |
+| Commit statuses | Read-only |
+| Contents | Read and write |
+| Metadata | Read-only (mandatory) |
+| Pull requests | Read and write |
+
+- [ ] Leave **Organization**, **Account** and **Enterprise permissions** alone. Nothing is needed there.
+- [ ] **Subscribe to events** (some events only appear once the permissions above are set). Tick:
+  - Check run
+  - Check suite
+  - Pull request
+  - Pull request review
+  - Push
+  - Status
+- [ ] **Where can this GitHub App be installed?** Only on this account
+- [ ] Click **Create GitHub App**
 
 Nothing needs to be listening on the webhook URL yet. Failed deliveries are fine for now.
 
@@ -53,15 +70,42 @@ chmod 600 ~/.config/kodiax/private-key.pem
 
 - [ ] Click **Install App**, choose your account, then **Only select repositories** and `kodiax`
 
-## 3. Log in to `gh`
+## 3. Add the CI check and branch rules
 
-Needed to add the test workflow and branch rules, which the App can't do.
+All on github.com; `gh` isn't needed. Do the CI check first, because the rule refers to it.
 
-- [ ] Run in a normal terminal:
+**CI check**
 
-```sh
-mise x gh@2.65.0 -- gh auth login --hostname github.com --web --scopes workflow --git-protocol ssh --skip-ssh-key
+- [ ] In the `kodiax` repo: **Add file** > **Create new file**
+- [ ] Name it `.github/workflows/ci.yml` and paste:
+
+```yaml
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
 ```
+
+- [ ] Commit directly to `main`
+- [ ] Open the **Actions** tab and wait for the run to go green
+
+**Branch rules**
+
+- [ ] **Settings** > **Rules** > **Rulesets** > **New ruleset** > **New branch ruleset**
+- [ ] Ruleset name: `main`
+- [ ] Enforcement status: **Active**
+- [ ] Bypass list: leave empty
+- [ ] Target branches: **Add target** > **Include default branch**
+- [ ] Tick **Require status checks to pass**, then under it:
+  - Tick **Require branches to be up to date before merging**
+  - **Add checks**, search for `test`, and select it
+- [ ] Leave the other rules as they are, and click **Create**
 
 ## 4. Send Claude
 
@@ -71,7 +115,6 @@ mise x gh@2.65.0 -- gh auth login --hostname github.com --web --scopes workflow 
 
 ## What Claude does next
 
-1. Adds a small CI check to the sandbox repo.
-2. Requires that check and up-to-date branches on `main`.
-3. Creates a three-PR Native Stack, opened by the App so you can approve the PRs.
-4. Confirms the App's installation token can read the stack, which resolves the ticket.
+1. Confirms the App's token works and the branch rules are active.
+2. Creates a three-PR Native Stack, opened by the App so you can approve the PRs.
+3. Confirms the App's installation token can read the stack, which resolves the ticket.
