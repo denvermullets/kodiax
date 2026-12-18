@@ -34,7 +34,7 @@ Decided with the user on 2026-12-18. Each target branch has its own Queue, and a
 6. **`prioritize_ready_to_merge`**: an entry needing no update can pass ordinary entries, never a priority one.
 7. **Priority label**: takes over the Front at once unless a merge has already been sent. The interrupted entry stays next in line. Several priority entries follow the normal order and do not interrupt each other. In a Stack, the label counts only on a PR about to land; under a Whole-Stack Label, it counts on any PR.
 8. **Trunk moved by a merge outside Kodiax**: the entry keeps the Front, updates and runs its checks again, with no limit on retries. If it keeps happening, the check says why.
-9. **Time limit**: 60 minutes per CI run by default, set by a new `.kodiax.toml` key. Then the entry goes to the back and the check names what was still running. With nothing else waiting, it stays.
+9. **Time limit**: 60 minutes per CI run by default, set by a new `.kodiax.toml` key. Then the entry goes to the back and the check names what was still running. With nothing else waiting, it stays. The limit restarts from zero after a GitHub outage or a Kodiax restart, as [the failure decision](18-failure-and-recovery.md) sets out.
 
 **Stacks at the Front**
 

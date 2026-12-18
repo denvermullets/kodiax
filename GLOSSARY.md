@@ -16,6 +16,10 @@ _Avoid_: GitHub stack, real stack
 A Stack recognised only from pull request base and head branches, with no record of it in GitHub.
 _Avoid_: Manual stack, fake stack
 
+**Promotion**:
+Kodiax turning an Inferred Stack into a Native Stack by asking GitHub to record it.
+_Avoid_: Conversion, linking, adoption
+
 **Automerge Label**:
 A label that asks Kodiax to merge the one pull request carrying it. It says nothing about the other pull requests in a Stack.
 _Avoid_: Merge label, ship label
@@ -37,8 +41,12 @@ Conditions on a pull request paired with labels Kodiax keeps on it while they ma
 _Avoid_: Auto label, labeler
 
 **Decision**:
-What Kodiax concluded about a pull request at a point in time, together with the reason.
+What Kodiax concluded about, or did to, one pull request at a point in time, together with the reason.
 _Avoid_: Evaluation result, status
+
+**Parity Case**:
+A described pull request situation and the Decision expected for it, used to show that Kodiax decides as intended where Kodiak's behaviour is the reference.
+_Avoid_: Kodiak test, golden test
 
 **Kodiak Config**:
 A configuration file written for Kodiak, which Kodiax reads without edits.

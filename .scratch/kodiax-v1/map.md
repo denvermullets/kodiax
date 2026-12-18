@@ -39,16 +39,23 @@ A build-ready spec for Kodiax v1: a self-hosted GitHub App in Elixir that can re
 - [How the queue orders PRs and Stacks](issues/09-queue-model.md): one Queue per target branch, ordered by when each entry became eligible; a Stack takes one place, the Front holds only on strict trunks, and anything that drops out rejoins at the back.
 - [Is one Queue Entry per CI run fast enough?](issues/17-queue-throughput.md): accepted for v1 without measuring; batching is reconsidered later if a Queue cannot keep up.
 - [The shape of Merge Rules and Label Rules](issues/11-merge-and-label-rules.md): rules match on author, team, paths, labels, target branch or being in a Stack, and only add requirements, judged per PR; a separate `kodiax/merge-rules` check lets GitHub enforce them; Label Rules share the conditions and come after v1.
+- [Does v1 support Inferred Stacks?](issues/12-inferred-stacks.md): only by promotion; a Whole-Stack Label links the chain into a Native Stack straight away, and without one Kodiax explains the unlinked chain and merges only its bottom PR.
+- [What a Decision records and how it is shown](issues/13-decision-history.md): a `kodiax` check on every open PR lists all blockers, Queue position, the Stack and recent activity; comments only for conflicts and `kodiax:disabled`; Decisions are stored per PR, on change, for 12 months.
+- [The Elixir runtime and storage shape](issues/14-runtime-architecture.md): one Phoenix JSON app with all state and jobs in Postgres; webhooks are hints backed by a 15-minute sweep, a database constraint allows one merge per Queue, and decision logic is pure so it can be tested without GitHub.
+- [How we prove parity without Kodiak's tests](issues/16-proving-parity.md): Parity Cases cover every key, choice and intentional difference; testing a live Kodiak is put off unless a report gives a reason; each repo gets a read-only report before cutover, and a wrong merge or approval sends it back to Kodiak.
+- [What Kodiax does when something fails](issues/18-failure-and-recovery.md): when unsure it does not merge; an unknown merge is never resent, time limits restart after an outage, and Queues are rebuilt from GitHub; the PoC has logs and a health endpoint, and stopping the server stops merging.
 
 ## Not yet specified
 
-- **Failure and recovery**: restarts mid-merge, missed or duplicate webhooks, GitHub outages. Depends on the runtime architecture.
-- **API budget on very active repos**: whether rate limits shape the design. The prototype spent about 12 GraphQL and 5 REST calls on a three-PR Stack, mostly polling, against 12,500 of each an hour. By default only the Front is updated, so waiting Stacks cost little; what remains depends on polling and on how evaluation is triggered.
-- **Move from PoC to company use**: app ownership, permissions, secrets, hosting, security review, order of repos. Merge Rules that name teams also need permission to read org members, and an organisation to test in.
+Nothing. The way to the v1 spec is clear.
 
 ## Out of scope
 
+- **Move from PoC to company use**: not a concern while this is a PoC. Notes for when it is: app ownership, permissions, secrets, hosting, security review, order of repos. Merge Rules that name teams also need permission to read org members, and an organisation to test in. Publishing checks needs Checks write, which the sandbox App lacks. [The runtime decision](issues/14-runtime-architecture.md) adds read access to Administration and Commit statuses. Each repo's cutover must remove any required Kodiak check. [The proving-parity decision](issues/16-proving-parity.md) sets the gates and when a repo goes back; still open are the steps for going back, such as required Kodiax checks and leftover `kodiax:disabled` labels, and what GitHub access the report needs. [The failure decision](issues/18-failure-and-recovery.md) postpones to here: rate-limit budgets and check batching, backups and restoring, a pause command, releasing a blocked Queue by hand, and alerts.
+- **Testing a live Kodiak**: not important right now. [What a live Kodiak does in four unclear cases](issues/20-observe-live-kodiak.md) is closed without the sandbox test; it keeps the cautious readings, and has a checklist if a repo's report shows a surprise.
+- **Measuring GitHub's limit on publishing checks**: not a concern for the PoC. [Do two checks on every PR fit GitHub's limits?](issues/19-check-publishing-limits.md) is closed unanswered; ask again before company use.
+- **Stuck alerts**: v2. [The check](issues/13-decision-history.md) shows how long a PR has waited, and the stored time lets v2 add alerts.
 - **Billing and a public hosted service**: this is an internal tool.
-- **Web UI design and build**: v2. Only the Decision history it needs is on this map.
+- **Web UI design and build**: v2. The user expects a React frontend. Only the Decision history it needs is on this map.
 - **Merge trains or batching, merge windows and freezes, dependency rules by package name**: deferred beyond v1. Reconsider batching if [one entry per CI run](issues/17-queue-throughput.md) proves too slow.
 - **GitHub merge queue support**: not in v1, as [the parity decision](issues/07-parity-boundaries.md) sets out. Reopen this if a company repo turns out to use it.
